@@ -1,3 +1,4 @@
+#include <time.h>
 #include <klib.h>
 #include <rtthread.h>
 

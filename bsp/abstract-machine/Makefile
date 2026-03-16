@@ -30,6 +30,13 @@ menuconfig:
 	scons --genconfig
 	$(MAKE) init
 
+ifeq ($(ARCH),riscv32-nemu)
+CROSS_COMPILE = riscv32-unknown-elf-
+endif
+ifeq ($(ARCH),riscv32e-npc)
+CROSS_COMPILE = riscv32-unknown-elf-
+endif
+
 ifneq ($(MAKECMDGOALS),clean)
 update: $(AM_APPS_MK)
 $(AM_APPS_MK): integrate-am-apps.py

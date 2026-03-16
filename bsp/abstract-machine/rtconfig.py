@@ -24,7 +24,7 @@ BUILD = 'debug'
 
 if PLATFORM == 'gcc':
     # toolchains
-    PREFIX  = os.getenv('RTT_CC_PREFIX') or 'riscv64-linux-gnu-'
+    PREFIX  = os.getenv('RTT_CC_PREFIX') or 'riscv32-unknown-elf-' #改动
     CC      = PREFIX + 'gcc'
     CXX     = PREFIX + 'g++'
     AS      = PREFIX + 'gcc'

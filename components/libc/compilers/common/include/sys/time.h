@@ -13,9 +13,9 @@
 #define __SYS_TIME_H__
 
 #include <rtconfig.h>
+#include <time.h>
 #include <sys/types.h>
 #include <stdint.h>
-#include <time.h>
 #ifdef _WIN32
 typedef __time64_t time_t;
 #endif /* _WIN32 */
