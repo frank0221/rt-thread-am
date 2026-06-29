@@ -8,7 +8,7 @@ NAME = rtthread
 SRCS = $(shell find src -name "*.c")
 CFLAGS += -DHAVE_CCONFIG_H -D__RTTHREAD__
 CFLAGS += -Wno-nonnull-compare
-LDFLAGS += -T extra.ld
+#LDFLAGS += -T extra.ld
 -include $(FILE_MK)
 -include $(AM_APPS_MK)
 include $(AM_HOME)/Makefile
@@ -34,6 +34,9 @@ ifeq ($(ARCH),riscv32-nemu)
 CROSS_COMPILE = riscv32-unknown-elf-
 endif
 ifeq ($(ARCH),riscv32e-npc)
+CROSS_COMPILE = riscv32-unknown-elf-
+endif
+ifeq ($(ARCH),riscv32e-ysyxsoc)
 CROSS_COMPILE = riscv32-unknown-elf-
 endif
 

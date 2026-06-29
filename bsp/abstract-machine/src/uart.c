@@ -11,6 +11,7 @@
 #include <rtthread.h>
 #include <am.h>
 #include <klib.h>
+#include "/home/frank_wu/ysyx-workbench/abstract-machine/klib/include/klib-macros.h"
 
 #define UART_DEFAULT_BAUDRATE 115200
 
@@ -37,8 +38,18 @@ static int _uart_putc(struct rt_serial_device *serial, char c) {
 }
 
 static int _uart_getc(struct rt_serial_device *serial) {
+  char *ch=0;
+  // int i=0;
+  // int a =0;
+  // do{
+  //   a= io_read(AM_UART_RX).data;
+  //   printf("uart_in:%d",a);
+  //   *(ch+i) = a;
+  // }while(*(ch+(i++))!='\r');
+  // *ch = io_read(AM_UART_RX).data;
+  // printf("uart_in:%c",*ch);
   static const char *p = "help\ndate\nversion\nfree\nps\npwd\nls\nmemtrace\nmemcheck\nutest_list\nam_snake\n";
-  return (*p != '\0' ? *(p ++) : -1);
+  return (*ch != '\r' ? *(ch) : -1);
 }
 
 const struct rt_uart_ops _uart_ops = {
